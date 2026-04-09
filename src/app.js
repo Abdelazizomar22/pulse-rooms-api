@@ -7,6 +7,11 @@ const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
+const trustProxyEnabled = process.env.TRUST_PROXY === 'true';
+
+if (trustProxyEnabled) {
+  app.set('trust proxy', 1);
+}
 
 const corsOptions = {
   origin: process.env.CLIENT_URL || 'https://localhost:3000',
